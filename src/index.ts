@@ -1,14 +1,21 @@
 import { decodeV1 } from "./v1/decode";
-import { encodeV1 } from "./v1/encode";
+import { encodeV1, QRPayload } from "./v1/encode";
+import { PROTOCOL_VERSION } from "./v1/encode";
 
-export function decodeQR(data: Uint8Array) {
-  const version = data[0];
-
-  if (version === 1) {
-    return decodeV1(data);
+export function decodeQR(bytes: Uint8Array): QRPayload {
+  if (bytes.length === 0) {
+    throw new Error("Empty QR data");
   }
 
-  throw new Error("Not supported version");
+  const version = bytes[0];
+
+  switch (version) {
+    case PROTOCOL_VERSION:
+      return decodeV1(bytes);
+
+    default:
+      throw new Error(`Unsupported QR version: ${version}`);
+  }
 }
 
 export function encodeQR(payload: any) {
