@@ -85,7 +85,7 @@ Type 1 (CELL):
   Bytes 18–19 → row (u16)
   Bytes 20–21 → column (u16)
 
-Type 2 (REGISTER):
+Type 2 (REGISTER_DEVICE):
   Bytes 2–33 → token (32 bytes)
 ```
 ----

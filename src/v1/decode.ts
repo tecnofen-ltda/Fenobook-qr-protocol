@@ -24,10 +24,10 @@ export function decodeV1(data: Uint8Array) {
 
     return {
       version: 1,
-      type: "REGISTER",
+      type: "REGISTER_DEVICE",
       token,
     };
   }
 
-  throw new Error("Tipo v1 no soportado");
+  throw new Error("Type v1 not supported");
 }

@@ -1,5 +1,5 @@
 export declare const PROTOCOL_VERSION: 1;
-export type QRType = "CELL" | "REGISTER";
+export type QRType = "CELL" | "REGISTER_DEVICE";
 export interface CellPayload {
     type: "CELL";
     sectionId: string;
@@ -7,7 +7,7 @@ export interface CellPayload {
     column: number;
 }
 export interface RegisterPayload {
-    type: "REGISTER";
+    type: "REGISTER_DEVICE";
     token: Uint8Array;
 }
 export type QRPayload = CellPayload | RegisterPayload;
