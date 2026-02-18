@@ -1,16 +1,3 @@
-export declare function decodeQR(data: Uint8Array): {
-    version: number;
-    type: string;
-    sectionId: string;
-    row: number;
-    column: number;
-    token?: undefined;
-} | {
-    version: number;
-    type: string;
-    token: Uint8Array<ArrayBuffer>;
-    sectionId?: undefined;
-    row?: undefined;
-    column?: undefined;
-};
+import { QRPayload } from "./v1/encode";
+export declare function decodeQR(bytes: Uint8Array): QRPayload;
 export declare function encodeQR(payload: any): Uint8Array<ArrayBufferLike>;

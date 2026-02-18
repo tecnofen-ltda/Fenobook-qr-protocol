@@ -1,14 +1,23 @@
 export declare const PROTOCOL_VERSION: 1;
-export type QRType = "CELL" | "REGISTER_DEVICE";
-export interface CellPayload {
-    type: "CELL";
+export declare enum QRType {
+    READ = 1,
+    REGISTER = 2
+}
+export declare enum QRObject {
+    CELL = 1,
+    DEVICE = 2
+}
+export interface ReadCellPayload {
+    type: QRType.READ;
+    object: QRObject.CELL;
     sectionId: string;
     row: number;
     column: number;
 }
-export interface RegisterPayload {
-    type: "REGISTER_DEVICE";
+export interface RegisterDevicePayload {
+    type: QRType.REGISTER;
+    object: QRObject.DEVICE;
     token: Uint8Array;
 }
-export type QRPayload = CellPayload | RegisterPayload;
+export type QRPayload = ReadCellPayload | RegisterDevicePayload;
 export declare function encodeV1(payload: QRPayload): Uint8Array;
